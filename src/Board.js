@@ -18,13 +18,10 @@ export default function Board({ xIsNext, squares, onPlay }) {
       return;
     }
 
+    /*if(selectedPiece)*/
+
     if (selectedPiece.r === r && selectedPiece.c === c) {
       setSelectedPiece(null);
-      return;
-    }
-
-    if (clickedValue !== '') {
-      setSelectedPiece({ r, c });
       return;
     }
 
