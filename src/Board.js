@@ -5,13 +5,14 @@ export default function Board({ xIsNext, squares, onPlay }) {
   const [scoreC, setScoreC] = useState(0);
   const [scoreYellow, setScoreYellow] = useState(0);
   const [selectedPiece, setSelectedPiece] = useState(null);
-
+  console.log(selectedPiece);
   function handleClick(r, c) {
     const clickedValue = squares[r][c];
 
     if (!selectedPiece) {
       if (clickedValue !== '') {
         setSelectedPiece({ r, c });
+        console.log(selectedPiece);
       } else {
         alert('Please select a piece first!');
       }
