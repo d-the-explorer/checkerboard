@@ -10,11 +10,13 @@ export default function Board({ xIsNext, squares, onPlay }) {
     const clickedValue = squares[r][c];
 
     if (!selectedPiece) {
-      if (clickedValue !== '') {
+      const activePiece = xIsNext ? '🟡' : '🟣';
+
+      if (clickedValue === activePiece) {
         setSelectedPiece({ r, c });
         console.log(selectedPiece);
       } else {
-        alert('Please select a piece first!');
+        alert(`Please select a ${activePiece} piece!`);
       }
       return;
     }
