@@ -66,4 +66,31 @@ describe('Board piece selection', () => {
     clickSquare(0);
     expect(container.querySelector('.status').textContent).toContain('Piece selected');
   });
+
+  it('captures an opponent by jumping two spaces diagonally', () => {
+    const onPlay = jest.fn();
+    const squares = [
+      ['', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', ''],
+      ['🟣', '', '', '', '', '', '', ''],
+      ['', '🟡', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', ''],
+      ['', '', '', '', '', '', '', ''],
+    ];
+
+    act(() => {
+      root.render(<Board xIsNext={false} squares={squares} onPlay={onPlay} />);
+    });
+
+    clickSquare(2 * 8);
+    clickSquare(3 * 8 + 1);
+
+    expect(onPlay).toHaveBeenCalledTimes(1);
+    const nextSquares = onPlay.mock.calls[0][0];
+    expect(nextSquares[2][0]).toBe('');
+    expect(nextSquares[3][1]).toBe('');
+    expect(nextSquares[4][2]).toBe('🟣');
+  });
 });

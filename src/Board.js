@@ -1,10 +1,22 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Square from './Square';
 
 export default function Board({ xIsNext, squares, onPlay }) {
-  const [scoreC, setScoreC] = useState(0);
-  const [scoreYellow, setScoreYellow] = useState(0);
+  const initialSquares = useRef(squares);
   const [selectedPiece, setSelectedPiece] = useState(null);
+
+  function countPieces(board, piece) {
+    return board.reduce(
+      (count, row) => count + row.filter((value) => value === piece).length,
+      0
+    );
+  }
+
+  const initialPurpleCount = countPieces(initialSquares.current, '🟣');
+  const initialYellowCount = countPieces(initialSquares.current, '🟡');
+  const scoreC = initialYellowCount - countPieces(squares, '🟡');
+  const scoreYellow = initialPurpleCount - countPieces(squares, '🟣');
+
   console.log(selectedPiece);
   function handleClick(r, c) {
     const clickedValue = squares[r][c];
@@ -28,11 +40,46 @@ export default function Board({ xIsNext, squares, onPlay }) {
       return;
     }
 
+    let targetR = r;
+    let targetC = c;
+    const piece = squares[selectedPiece.r][selectedPiece.c];
+    const opponent = piece === '🟡' ? '🟣' : '🟡';
+
+    if (clickedValue === opponent) {
+      targetR = r + (r - selectedPiece.r);
+      targetC = c + (c - selectedPiece.c);
+    }
+
+    if (!squares[targetR] || squares[targetR][targetC] !== '') {
+      alert('Please choose an empty square one or two spaces diagonally.');
+      return;
+    }
+
+    const rowDistance = Math.abs(targetR - selectedPiece.r);
+    const colDistance = Math.abs(targetC - selectedPiece.c);
+    const isDiagonal = rowDistance === colDistance;
+
+    if (!isDiagonal || rowDistance < 1 || rowDistance > 2) {
+      alert('Please choose an empty square one or two spaces diagonally.');
+      return;
+    }
+
     const nextSquares = squares.map((row) => [...row]);
-    const piece = nextSquares[selectedPiece.r][selectedPiece.c];
+
+    if (rowDistance === 2) {
+      const jumpedRow = (selectedPiece.r + targetR) / 2;
+      const jumpedCol = (selectedPiece.c + targetC) / 2;
+
+      if (nextSquares[jumpedRow][jumpedCol] !== opponent) {
+        alert('A two-space move must jump over an opponent.');
+        return;
+      }
+
+      nextSquares[jumpedRow][jumpedCol] = '';
+    }
 
     nextSquares[selectedPiece.r][selectedPiece.c] = '';
-    nextSquares[r][c] = piece;
+    nextSquares[targetR][targetC] = piece;
 
     onPlay(nextSquares);
     setSelectedPiece(null);
