@@ -69,7 +69,7 @@ export default function Board({ xIsNext, squares, onPlay }) {
     if (rowDistance === 2) {
       const jumpedRow = (selectedPiece.r + targetR) / 2;
       const jumpedCol = (selectedPiece.c + targetC) / 2;
-
+      console.log("Checking numbers",selectedPiece.r,targetR,jumpedRow);
       if (nextSquares[jumpedRow][jumpedCol] !== opponent) {
         alert('A two-space move must jump over an opponent.');
         return;
@@ -92,7 +92,7 @@ export default function Board({ xIsNext, squares, onPlay }) {
   return (
     <>
       <div className="scoreboard" style={{ padding: '10px', fontSize: '18px', fontWeight: 'bold' }}>
-        <span>Player 'c' Score: {scoreC}</span> | <span>Player '🟡' Score: {scoreYellow}</span>
+        <span>Player '🟣' Score: {scoreC}</span> | <span>Player '🟡' Score: {scoreYellow}</span>
       </div>
 
       <div className="status">{status}</div>
